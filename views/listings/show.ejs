@@ -1,19 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wanderlust</title>
-
-</head>
+<% layout('layouts/boilerplate') -%>
 <body>
-    <h3>Listing Details:</h3>
-    <ul>
-        <li>Title: <%= listing.title %></li>
-        <li>Price:&#8377; <%= listing.price.toLocaleString("en-IN") %></li>
-        <li>Description: <%= listing.description %></li>
-        <li>Location: <%= listing.location %></li>
-        <li>Country: <%= listing.country %></li>
-    </ul>
+    <div class="page-header page-header-with-action">
+        <div>
+            <p class="eyebrow">Listing Overview</p>
+            <h3>Listing Details</h3>
+        </div>
+        <a href="/listings" class="btn btn-secondary">Back to listings</a>
+    </div>
+
+    <div class="detail-card card">
+        <div class="detail-image-panel">
+            <% if (listing.image && listing.image.url) { %>
+                <img src="<%= listing.image.url %>" class="detail-image" alt="<%= listing.title %>">
+            <% } else if (listing.image) { %>
+                <img src="<%= listing.image %>" class="detail-image" alt="<%= listing.title %>">
+            <% } else { %>
+                <div class="placeholder-img detail-image">No image available</div>
+            <% } %>
+        </div>
+        <div class="detail-content">
+            <div class="detail-header">
+                <div>
+                    <span class="tag">Live listing</span>
+                    <h2 class="detail-title"><%= listing.title %></h2>
+                    <p class="text-muted detail-subtitle"><%= listing.location || 'Location not set' %><%= listing.location && listing.country ? ', ' : '' %><%= listing.country || 'Country not set' %></p>
+                </div>
+                <div class="detail-price">₹<%= listing.price ? listing.price.toLocaleString('en-IN') : 'N/A' %></div>
+            </div>
+
+            <div class="detail-section">
+                <h4>About this listing</h4>
+                <p class="detail-description"><%= listing.description || 'No description available.' %></p>
+            </div>
+
+            <div class="detail-grid">
+                <div>
+                    <span class="detail-label">Location</span>
+                    <p><%= listing.location || 'Not specified' %></p>
+                </div>
+                <div>
+                    <span class="detail-label">Country</span>
+                    <p><%= listing.country || 'Not specified' %></p>
+                </div>
+                <div>
+                    <span class="detail-label">Price</span>
+                    <p>₹<%= listing.price ? listing.price.toLocaleString('en-IN') : 'N/A' %></p>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <a href="/listings/<%= listing._id %>/edit" class="btn btn-primary">Edit Listing</a>
+                <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" class="inline-form">
+                    <button type="submit" class="btn btn-danger">Delete Listing</button>
+                </form>
+            </div>
+        </div>
+    </div>
 </body>
-</html>

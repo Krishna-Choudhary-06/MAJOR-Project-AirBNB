@@ -1,0 +1,52 @@
+<% layout('layouts/boilerplate') -%>
+<body>
+    <div class="page-header">
+        <h3>Edit Listing</h3>
+    </div>
+
+    <div class="form-card card">
+        <div class="card-body">
+            <form action="/listings/<%= listing._id %>?_method=PUT" method="POST" class="listing-form">
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input id="title" type="text" name="title" value="<%= listing.title %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input id="price" type="number" name="price" value="<%= listing.price %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="5" required><%= listing.description %></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input id="location" type="text" name="location" value="<%= listing.location %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <input id="country" type="text" name="country" value="<%= listing.country %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="imageUrl">Image URL</label>
+                    <input id="imageUrl" type="text" name="image[url]" value="<%= listing.image && listing.image.url ? listing.image.url : '' %>" placeholder="https://example.com/photo.jpg">
+                </div>
+
+                <div class="image-preview">
+                    <% if (listing.image && listing.image.url) { %>
+                        <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+                    <% } else if (listing.image) { %>
+                        <img src="<%= listing.image %>" alt="<%= listing.title %>">
+                    <% } else { %>
+                        <div class="placeholder-img">No image preview available</div>
+                    <% } %>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update Listing</button>
+                    <a href="/listings/<%= listing._id %>" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
