@@ -241,10 +241,22 @@ body::before {
 }
 
 .listing-form input:focus,
-.listing-form textarea:focus {
+.listing-form textarea:focus,
+.listing-form .form-control:focus {
     outline: none;
     border-color: #2563eb;
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.listing-form input:invalid,
+.listing-form textarea:invalid,
+.listing-form .form-control:invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.listing-form .form-range:invalid {
+    outline: 1px solid rgba(220, 53, 69, 0.6);
 }
 
 .listing-form textarea {
@@ -276,11 +288,131 @@ body::before {
     letter-spacing: 0.08em;
 }
 
+.review-panel {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto 2.5rem;
+    padding: 0 0.5rem;
+}
+
+.review-panel .detail-section {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+.review-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.review-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 1.2rem 1.3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.review-card > div {
+    min-width: 0;
+}
+
+.review-score {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.45rem;
+}
+
+.review-comment {
+    margin: 0 0 0.5rem;
+    color: #475569;
+    line-height: 1.75;
+}
+
+.review-summary {
+    margin: 0;
+    font-size: 1rem;
+    color: #334155;
+}
+
+.range-input {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.rating-slider {
+    width: 100%;
+    accent-color: #2563eb;
+}
+
+.slider-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #1d4ed8;
+    font-weight: 700;
+}
+
+.invalid-feedback {
+    display: none;
+}
+
+.was-validated .invalid-feedback,
+.form-control.is-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+.form-text {
+    color: #64748b;
+    margin-top: 0.4rem;
+}
+
+@media (max-width: 1024px) {
+    .detail-card,
+    .review-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-image {
+        min-height: 320px;
+    }
+}
+
 @media (max-width: 768px) {
+    .container {
+        padding: 1.25rem;
+    }
+
+    .detail-header {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .detail-price {
+        font-size: 1.5rem;
+    }
+
     .detail-card,
     .form-card {
-        margin-left: 0.75rem;
-        margin-right: 0.75rem;
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+        padding: 1rem;
+    }
+
+    .review-card {
+        flex-direction: column;
     }
 }
 

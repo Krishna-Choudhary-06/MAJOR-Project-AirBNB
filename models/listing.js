@@ -1,12 +1,16 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
+const Review = require("./review.js");
 
 const listingSchema = Schema({
     title: {
-        type:String,
-        required:true,
+        type: String,
+        required: false,
     },
-    description: String,
+    description: {
+        type: String,
+        required: false,
+    },
     image: {
         url: {
             type: String,
@@ -17,10 +21,31 @@ const listingSchema = Schema({
             default: "default",
         },
     },
-    price:Number,
-    location:String,
-    country:String,
-})
+    price: {
+        type: Number,
+        required: false,
+    },
+    location: {
+        type: String,
+        required: false,
+    },
+    country: {
+        type: String,
+        required: false,
+    },
+    reviews:[
+        {
+            type:Schema.Types.ObjectId,
+            ref: "Review",
+        },
+    ]
+});
+
+listingSchema.post("findOneAndDelete", async function (doc) {
+    if (doc) {
+        await Review.deleteMany({ _id: { $in: doc.reviews } });
+    }
+});
 
 const Listing = mongoose.model("Listing",listingSchema);
 module.exports = Listing;

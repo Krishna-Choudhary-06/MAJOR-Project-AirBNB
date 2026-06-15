@@ -3,7 +3,7 @@
     <div class="page-header page-header-with-action">
         <div>
             <p class="eyebrow">Listing Overview</p>
-            <h3>Listing Details</h3>
+            <h3><%= listing.title %></h3>
         </div>
         <a href="/listings" class="btn btn-secondary">Back to listings</a>
     </div>
@@ -22,7 +22,7 @@
             <div class="detail-header">
                 <div>
                     <span class="tag">Live listing</span>
-                    <h2 class="detail-title"><%= listing.title %></h2>
+                    <h2 class="detail-title"></h2>
                     <p class="text-muted detail-subtitle"><%= listing.location || 'Location not set' %><%= listing.location && listing.country ? ', ' : '' %><%= listing.country || 'Country not set' %></p>
                 </div>
                 <div class="detail-price">₹<%= listing.price ? listing.price.toLocaleString('en-IN') : 'N/A' %></div>
@@ -54,6 +54,60 @@
                     <button type="submit" class="btn btn-danger">Delete Listing</button>
                 </form>
             </div>
+        </div>
+    </div>
+
+    <div class="review-panel">
+        <div class="detail-section">
+            <h4>Reviews</h4>
+            <% if (listing.reviews && listing.reviews.length > 0) { %>
+                <% let avgRating = listing.reviews.reduce((sum, review) => sum + review.rating, 0) / listing.reviews.length; %>
+                <p class="review-summary">Average rating: <strong><%= avgRating.toFixed(1) %></strong> / 5 from <%= listing.reviews.length %> review<%= listing.reviews.length === 1 ? '' : 's' %>.</p>
+                <div class="review-list">
+                    <% listing.reviews.forEach(review => { %>
+                        <div class="review-card">
+                            <div>
+                                <div class="review-score">Rating: <strong><%= review.rating %></strong> / 5</div>
+                                <% if (review.comment) { %>
+                                    <p class="review-comment"><%= review.comment %></p>
+                                <% } %>
+                                <small class="text-muted">Posted <%= new Date(review.createdAt).toLocaleDateString() %></small>
+                            </div>
+                            <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST" class="inline-form review-delete-form">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                            </form>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <p class="text-muted">No reviews yet. Be the first to rate this listing.</p>
+            <% } %>
+        </div>
+
+        <div class="form-card card p-4">
+            <h4 class="mb-3">Rate this listing</h4>
+            <form action="/listings/<%= listing._id %>/reviews" method="POST" class="listing-form needs-validation" novalidate>
+                <div class="form-group">
+                    <label for="ratingRange">Your rating</label>
+                    <div class="range-input">
+                        <input type="range" class="rating-slider form-range" id="ratingRange" name="review[rating]" min="1" max="5" step="1" value="3" required aria-describedby="ratingFeedback">
+                        <span class="slider-value" id="ratingDisplay">3</span>
+                        <div id="ratingFeedback" class="invalid-feedback">
+                            Please choose a rating between 1 and 5.
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reviewComment">Comment</label>
+                    <textarea id="reviewComment" class="form-control" name="review[comment]" rows="3" cols="30" placeholder="Tell others what you liked" maxlength="500" required></textarea>
+                    <div class="invalid-feedback">
+                        Please enter a comment.
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit rating</button>
+                </div>
+            </form>
         </div>
     </div>
 </body>

@@ -1,0 +1,27 @@
+<% layout('layouts/boilerplate') -%>
+    
+    <div class="alert alert-danger" role="alert">
+        
+  <div>
+    <h4 class="alert-heading">Error <%= err.statusCode %></h4>
+    </div>
+  </div>
+</div>
+           
+    <div class="page-header">
+        <div>
+            <p class="eyebrow">Error</p>
+            <h3><%= err.statusCode %> - <%= err.message %></h3>
+        </div>
+        <a href="/" class="btn btn-secondary">Home</a>
+    </div>
+
+    <div class="form-card card">
+        <div class="card-body">
+            <p class="text-muted">The page you requested does not exist or could not be found.</p>
+            <div class="form-actions">
+                <a href="/listings" class="btn btn-primary">Browse Listings</a>
+                <a href="/" class="btn btn-secondary">Go Home</a>
+            </div>
+        </div>
+    </div>
