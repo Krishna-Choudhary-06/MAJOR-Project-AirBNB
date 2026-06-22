@@ -1,0 +1,20 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="row">
+    <h5 class="col-6">Sign On WanderLust</h5>
+    <form action="/signup" method="POST" novalidate class="needs-validation">
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" id="username" name="username" required class="form-control">
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" required class="form-control">
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" required class="form-control">
+        </div>
+        <button class="btn btn-success">Sign Up</button>
+    </form>
+</div>

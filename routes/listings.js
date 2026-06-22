@@ -25,6 +25,7 @@ router.get("/new", (req, res) => {
 router.post("/", validateListing, wrapAsync(async (req, res) => {
     const newListing = new Listing(req.body);
     await newListing.save();
+    req.flash("success", "New Listing Added");
     res.redirect("/listings");
 }));
 
@@ -46,6 +47,7 @@ router.put("/:id", validateListing, wrapAsync(async (req, res) => {
     if (!listing) {
         throw new ExpressError(404, "Listing not found.");
     }
+    req.flash("success", "Listing Updated!");
     res.redirect(`/listings/${listing._id}`);
 }));
 
@@ -54,6 +56,7 @@ router.delete("/:id", wrapAsync(async (req, res) => {
     if (!listing) {
         throw new ExpressError(404, "Listing not found.");
     }
+    req.flash("success", "Listing Deleted!");
     res.redirect("/listings");
 }));
 
